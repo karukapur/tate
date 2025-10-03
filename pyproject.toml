@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+
+[project]
+name = "tate-cli"
+version = "0.1.0"
+description = "tate — a lightweight CLI that turns natural language into exact Linux commands (rules + LLM)."
+readme = "README.md"
+requires-python = ">=3.8"
+authors = [{name = "Karan Kapur"}]
+license = {text = "MIT"}
+dependencies = [
+"openai>=1.50.0",
+"rich>=13.7.1",
+]
+
+
+[project.scripts]
+tate = "tate.__main__:main"
+
+
+[tool.hatch.build.targets.wheel]
+packages = ["tate"]
